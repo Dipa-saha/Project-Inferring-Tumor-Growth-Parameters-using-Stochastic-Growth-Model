@@ -6,7 +6,7 @@ LatticeSize=500;
 alpha = 0.5;
 Beta = 0.02;
 t_max = 10000;
-NumRuns = 1;
+NumRuns = 100;
 Area_max = 10000;
 %Ensemble loop
 for run = 1:NumRuns
