@@ -104,7 +104,6 @@ end  % while t<t_max
           figure(50);
           imshow(cropped)
    
-
         folder = 'C:\Users\...........\alpha_3\pictures_10k_cropped';
         filename = sprintf('test_conf%d.png', run);
         fullPath = fullfile(folder, filename);
@@ -130,8 +129,6 @@ end
 
 % Lattice cropping
 function cropped = cropCluster(Lattice)
-    %Lattice = L;
-    % find cluster (value == 1)
     [rows, cols] = find(Lattice == 1);
 
     % bounding box of cluster
