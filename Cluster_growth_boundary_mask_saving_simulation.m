@@ -3,7 +3,7 @@ close all;
 clear;
 
 LatticeSize=500;
-alpha = 0.5;
+alpha = 3;
 Beta = 0.02;
 t_max = 10000;
 NumRuns = 100;

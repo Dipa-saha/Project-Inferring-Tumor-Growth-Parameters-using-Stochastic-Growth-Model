@@ -1,5 +1,5 @@
 % Load image
-img = imread('I3.jpg');
+img = imread('ISIC_0009883.jpg');
 
 % Convert to HSV
 I_hsv = rgb2hsv(img);
