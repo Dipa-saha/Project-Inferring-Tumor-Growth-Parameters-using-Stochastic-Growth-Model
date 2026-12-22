@@ -4,14 +4,12 @@ clear;
 
 LatticeSize = 500;
 alpha = 0.5;        % Neighbor inhibition strength (try values 1–3)
-Beta = 0.02;        % Base division rate
+Beta = 0.02;        % Base division rate (per day)
 t_max = 10000;
 Area_max = 20000;
 NumRuns = 100;
 
 %% Preallocate storage for all runs 
-n_all     = zeros(NumRuns,Area_max);
-MSD_all   = zeros(NumRuns,Area_max);
 Area_all  = zeros(NumRuns,Area_max);
 times_all = zeros(NumRuns,Area_max);
 
@@ -22,10 +20,7 @@ for run = 1:NumRuns
     Lattice(floor(LatticeSize/2), floor(LatticeSize/2)) = 1;
 
     t = 0;
-    n     = zeros(1, Area_max);
-    MSD   = zeros(1, Area_max);
     Area  = zeros(1, Area_max);
-    Rg    = zeros(1, Area_max);
     times = zeros(1, Area_max);
 
     % Precompute distance-squared grid
@@ -43,12 +38,9 @@ for run = 1:NumRuns
 
         AA = find(Lattice == 1); %
 
-        n(count) = sum(Lattice(:) == 1);
         Area(count) = sum(Lattice(:) ~= 0);
         SqrrTemp = Sqrr;
         SqrrTemp(Lattice ~= 1) = 0;
-        MSD(count) = sum(SqrrTemp(:)) / n(count);
-        Rg(count)  = sqrt(MSD(count));
         times(count) = t;
         
         % Collect events & rates (ABM)
@@ -115,8 +107,6 @@ for run = 1:NumRuns
     end  % while t < t_max
 
     %% Store results 
-    n_all(run, 1:count)     = n(1:count);
-    MSD_all(run, 1:count)   = MSD(1:count);
     Area_all(run, 1:count)  = Area(1:count);
     times_all(run, 1:count) = times(1:count);
 
@@ -124,12 +114,9 @@ end %for run = 1:NumRuns
 
 %% Averages across runs
 t_avg   = mean(times_all, 1);
-n_avg   = mean(n_all, 1);
-MSD_avg = mean(MSD_all, 1);
-Rg_avg  = sqrt(MSD_avg);
 Area_avg = mean(Area_all, 1);
 %Roughness = n_avg ./ sqrt(Area_avg);
-save('datafile_alpha_0.5_A_20k_100avg.mat',"MSD_avg","Rg_avg","n_avg","Area_avg","t_avg")
+save('datafile_alpha_0.5_A_20k_100avg.mat',"Area_avg","t_avg")
 %% Neighbor function
 function neighbors = get_neighbors(i, j, LatticeSize)
     directions = [-1 0; 1 0; 0 -1; 0 1];
