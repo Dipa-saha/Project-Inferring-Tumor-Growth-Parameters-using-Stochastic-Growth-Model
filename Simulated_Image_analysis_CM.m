@@ -130,6 +130,7 @@ Cmax_diag = max(diag(C));
 offVals = C(~eye(nRows));
 Cmax_off = max(offVals);
 minShade = 0.2;  % minimum intensity for visibility
+maxShade = 1;    % maximum intensity for visibility
 
 for i = 1:nRows
     for j = 1:nCols
