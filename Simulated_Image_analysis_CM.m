@@ -10,7 +10,7 @@ fractalDimensions = zeros(1,nFiles);
 % Loop over all images
 for i = 1:nFiles
     i
-    filename = fullfile(folderPath, imageFiles(i).name);
+    filename = fullfile(imageFiles(i).folder, imageFiles(i).name);
     img = imread(filename);
 BW = img;
 [height, width] = size(BW);
