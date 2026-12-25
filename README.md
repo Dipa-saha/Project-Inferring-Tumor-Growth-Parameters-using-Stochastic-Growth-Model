@@ -1,6 +1,6 @@
 # Lattice Cluster-Growth Model and Fractal Analysis of Melanoma Lesion Boundaries
 
-MATLAB code for simulating cluster growth on a lattice and for estimating growth parameters from the boundary geometry of melanoma lesion images.
+MATLAB code for simulating cluster growth on a two dimensional lattice and for estimating growth parameters from the boundary geometry of melanoma lesion images.
 
 
 ## Overview
