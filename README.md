@@ -40,7 +40,7 @@ gamma = -0.021 * alpha + 0.481
 
 | File | Purpose | Output |
 |---|---|---|
-| `Growth_parameters.m` | Ensemble averages of area | `.mat` file |
+| `Growth_parameters.m` | Ensemble averages of time to grow a certain sized cluster | `.mat` file |
 | `Fractal_dimension_cluster_area.m` | Mean and standard deviation of `D` as a function of cluster area | `.mat` file, plot |
 | `Cluster_growth_boundary_mask_saving_simulation.m` | Generates simulated clusters and saves cropped masks of the active boundary | `.png` images |
 | `Real_image_age_prediction.m` | Grows a cluster to a real lesion's area, using its inferred `alpha`, to estimate the growth time | `.mat` file |
@@ -101,11 +101,11 @@ Columns of `Thresholds_saturation_value.csv`:
 | `S_thr` | saturation threshold |
 | `V_thr` | value threshold |
 
-HSV value ranges from 0 to 1. `V_thr = 1` therefore excludes only pixels at full brightness, and `V_thr > 1` applies no brightness limit.
+HSV value ranges from 0 to 1. `V_thr = 1` therefore excludes only pixels at full brightness, and `V_thr > 1` applies no brightness limit (It effectively turns the brightness filter off).
 
 ## Notes
 
-- Simulations use random numbers, so results vary slightly between runs. Call `rng(seed)` at the start of a script for repeatable results.
+- Simulations use random numbers, so results vary slightly between runs. 
 - Runs with large clusters and many repetitions can take a long time. Reduce `NumRuns` or `Area_max` for a quick test.
 
 ## Image source
